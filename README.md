@@ -1,3 +1,36 @@
+# App Name
+Varta
+
+## Brief Description
+
+Varta is a real-time full-stack chat application inspired by WhatsApp.  
+It allows users to send and receive messages instantly using Socket.IO.
+
+The application focuses on:
+- real-time communication,
+- scalable backend architecture,
+- clean UI,
+- authentication,
+- group chats,
+- media sharing,
+- and responsive modern design.
+
+Tech stack includes React, TypeScript, Express, MongoDB, Socket.IO, and Tailwind CSS.
+
+---
+
+# Future Improvements
+- Video Calling
+- Voice Notes
+- End-to-End Encryption
+- AI Chatbot
+- Multi Device Sync
+- PWA Support
+- Mobile App
+- Redis Scaling
+- WebRTC Calls
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
