@@ -1,5 +1,8 @@
 import { Inter } from "@next/font/google";
 import "./globals.css";
+import { UserProvider } from "@/context/UserContext";
+import { ChatProvider } from "@/context/ChatContext";
+import { MessageProvider } from "@/context/MessageContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,10 +20,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        Root Layout
-        {children}
-        </body>
+      <body >
+        <UserProvider>
+          <ChatProvider>
+            <MessageProvider>
+            {children}
+            </MessageProvider>
+          </ChatProvider>
+        </UserProvider>
+      </body>
     </html>
   );
 }

@@ -3,14 +3,14 @@
 import React, { useState } from 'react';
 import { validateSignUp, validateSignIn } from '../../utils/validations/auth';
 import { useRouter } from 'next/navigation';
+import { useUser } from "@/context/UserContext";
 
 const AuthPage = () => {
     const router = useRouter();
+    const { handleSignIn, handleSignUp, getUser, userMessage, setUserMessage, isAuthenticating } = useUser();
 
-    // Mode state: 'login' or 'signup'
     const [mode, setMode] = useState('login');
 
-    // Form field states
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -18,18 +18,12 @@ const AuthPage = () => {
     const [rememberMe, setRememberMe] = useState(false);
     const [agreeTerms, setAgreeTerms] = useState(false);
 
-    // Error states for each field
-    const [errors, setErrors] = useState({});
-
-    // Password visibility toggles
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [showLoginPassword, setShowLoginPassword] = useState(false);
 
-    // Success/Info message
-    const [message, setMessage] = useState(null);
+    const [errors, setErrors] = useState({});
 
-    // Reset all form fields and errors when mode changes
     const resetForm = () => {
         setFullName('');
         setEmail('');
@@ -38,7 +32,7 @@ const AuthPage = () => {
         setRememberMe(false);
         setAgreeTerms(false);
         setErrors({});
-        setMessage(null);
+        setUserMessage(null);
         setShowPassword(false);
         setShowConfirmPassword(false);
         setShowLoginPassword(false);
@@ -51,66 +45,21 @@ const AuthPage = () => {
         }
     };
 
-    const handleSignUp = async () => {
-        try {
-            const response = await fetch("/api/auth/signup", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    name: fullName,
-                    email,
-                    password
-                })
-            })
-            const data = await response.json();
-
-            if (!response.ok) {
-                setMessage({ type: 'error', text: data.message || 'Signup failed' });
-                return;
-            }
-
-            setMessage({ type: 'success', text: data.message || 'Signup successful' });
-        }
-        catch (err) {
-            console.error("Signup error:", err);
-            setMessage({ type: 'error', text: 'Signup failed. Please try again.' });
-        }
-    }
-
-    const handleSignIn = async () => {
-        try {
-            const response = await fetch("/api/auth/signin");
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                setMessage({ type: "error", text: data.message || "Invalid credentials" });
-                return;
-            }
-
-            setMessage({ type: "success", text: data.message || "Signed in successfully!" });
-
-        } catch (err) {
-            console.error("SignIn error:", err);
-            setMessage({ type: "error", text: "Network error. Please try again." });
-        }
-    };
-
-
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setMessage(null);
+        setUserMessage(null);
 
         if (mode === 'signup') {
             const { isValid, errors: validationErrors } = validateSignUp({ fullName, email, password, confirmPassword, agreeTerms });
+
             if (isValid) {
-                await handleSignUp();
-                setTimeout(() => {
-                    router.push('/'); // Simulate redirect to home after signup
-                }, 1500);
-                // You would typically call an API here
+                const res = await handleSignUp(fullName, email, password);
+
+                if (res) {
+                    await getUser();   // 🔥 force hydration
+                    router.push("/chats");
+                }
+
                 console.log('Sign Up Data:', { fullName, email, password, rememberMe, agreeTerms });
             }
             else {
@@ -119,12 +68,14 @@ const AuthPage = () => {
 
         } else {
             const { isValid, errors: validationErrors } = validateSignIn({ email, password });
+
             if (isValid) {
-                await handleSignIn();
-                // Simulate redirect or dashboard navigation
-                setTimeout(() => {
-                    router.push('/'); // Simulate redirect to home after signin
-                }, 1000);
+                const res = await handleSignIn(email, password);
+
+                if(res) {
+                    await getUser();   // 🔥 force hydration
+                    router.push("/chats");
+                }
             }
             else {
                 setErrors(validationErrors);
@@ -132,7 +83,6 @@ const AuthPage = () => {
         }
     };
 
-    // Eye icon component for password visibility
     const EyeIcon = ({ isVisible }) => (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -175,19 +125,19 @@ const AuthPage = () => {
                     {/* Form Body */}
                     <div className="p-6 sm:p-8">
                         {/* Message Alert */}
-                        {message && (
+                        {userMessage && (
                             <div
-                                className={`mb-6 p-3 rounded-lg text-sm ${message.type === 'success'
+                                className={`mb-6 p-3 rounded-lg text-sm ${userMessage.type === 'success'
                                     ? 'bg-green-50 text-green-800 border border-green-200'
                                     : 'bg-red-50 text-red-800 border border-red-200'
                                     }`}
                             >
-                                {message.text}
+                                {userMessage.text}
+                                {console.log(userMessage)}
                             </div>
                         )}
 
                         <form onSubmit={handleSubmit} className="space-y-5">
-                            {/* Full Name - Only in Sign Up */}
                             {mode === 'signup' && (
                                 <div>
                                     <label htmlFor="fullName" className="block text-sm font-semibold text-gray-700 mb-1">
@@ -330,8 +280,12 @@ const AuthPage = () => {
                             <button
                                 type="submit"
                                 className="w-full bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-2.5 rounded-xl transition-all duration-200 transform hover:scale-[1.02] shadow-md hover:shadow-lg"
+                                disabled={isAuthenticating}
                             >
-                                {mode === 'login' ? 'Sign In' : 'Create Account'}
+                                {isAuthenticating
+                                    ? 'Loading...'
+                                    : (mode === 'login' ? 'Sign In' : 'Create Account')
+                                }
                             </button>
 
                             {/* Toggle Mode Link */}

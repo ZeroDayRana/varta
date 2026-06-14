@@ -10,7 +10,6 @@ export async function POST(req) {
 
         const { email, password } = await req.json();
 
-        // validation
         if (!email || !password) {
             return NextResponse.json(
                 { 
@@ -21,7 +20,6 @@ export async function POST(req) {
             );
         }
 
-        // find user
         const user = await User.findOne({ email });
 
         if (!user) {
@@ -34,7 +32,6 @@ export async function POST(req) {
             );
         }
 
-        // compare password
         const isPasswordValid = await bcrypt.compare(password, user.password);
 
         if (!isPasswordValid) {
@@ -47,9 +44,7 @@ export async function POST(req) {
             );
         }
 
-        // generate token
         const token = generateToken({ userId: user._id, email: user.email });
-
 
         const response = NextResponse.json(
             { 
@@ -59,7 +54,6 @@ export async function POST(req) {
             { status: 200 }
         );
 
-        // set token in cookie
         response.cookies.set("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
@@ -70,7 +64,8 @@ export async function POST(req) {
 
         return response;
 
-    } catch (err) {
+    } 
+    catch (err) {
         return NextResponse.json(
             {
                 success: false,

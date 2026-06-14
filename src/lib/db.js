@@ -20,7 +20,6 @@ if(!cached){
 }
 
 export const connectDB = async () =>{
-    // if connection is there then reuse it
     if(cached.conn){
         return cached.conn;
     }

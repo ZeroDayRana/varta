@@ -10,7 +10,6 @@ export async function POST(req) {
         const body = await req.json();
         const { name, email, password } = body;
 
-        // check existing user
         const existingUser = await User.findOne({ email });
         if (existingUser) {
             return NextResponse.json(
@@ -21,28 +20,29 @@ export async function POST(req) {
             );
         }
 
-        // hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // create user
         const user = await User.create({
             name,
             email,
             password: hashedPassword
         });
 
-        // generate token
         const token = generateToken({ userId: user._id, email: user.email });
 
         const response = NextResponse.json(
             { 
                 success: true,
-                message: "User created successfully" 
+                message: "User created successfully" ,
+                user: {
+                    _id: user._id,
+                    name: user.name,
+                    email: user.email
+                }
             },
             { status: 201 }
         );
 
-        // set token in cookie
         response.cookies.set("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",

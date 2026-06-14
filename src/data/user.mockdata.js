@@ -110,48 +110,4 @@ export const chats = [
         online: false,
         avatar: "https://i.pravatar.cc/150?img=28",
     },
-
-    {
-        id: "user8",
-        type: "private",
-        name: "Sneha",
-        lastMessage: "See you tomorrow 👋",
-        time: "1 hr",
-        unread: 4,
-        online: true,
-        avatar: "https://i.pravatar.cc/150?img=40",
-    },
-
-    {
-        id: "user9",
-        type: "private",
-        name: "Vikram",
-        lastMessage: "Project completed ✅",
-        time: "3 hr",
-        unread: 0,
-        online: false,
-        avatar: "https://i.pravatar.cc/150?img=45",
-    },
-
-    {
-        id: "user10",
-        type: "private",
-        name: "Pooja",
-        lastMessage: "Where are you now?",
-        time: "5 hr",
-        unread: 2,
-        online: true,
-        avatar: "https://i.pravatar.cc/150?img=48",
-    },
-
-    {
-        id: "user11",
-        type: "private",
-        name: "Yash",
-        lastMessage: "Let's go for coffee ☕",
-        time: "Yesterday",
-        unread: 0,
-        online: false,
-        avatar: "https://i.pravatar.cc/150?img=50",
-    },
 ];

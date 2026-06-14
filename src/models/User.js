@@ -1,4 +1,4 @@
-import mongoose, {Schema, models} from 'mongoose';
+import mongoose, {Schema} from 'mongoose';
 
 const UserSchema = new Schema({
     name:{
@@ -15,8 +15,12 @@ const UserSchema = new Schema({
     password: {
         type: String,
         required: true
+    },
+    userAvatar: {
+        type: String,
+        default: "https://i.pravatar.cc/150?img=1"
     }
 }, {timestamps: true});
 
-const User = models.User || mongoose.model("User", UserSchema);
+const User = mongoose.models.User || mongoose.model("User", UserSchema);
 export default User;
