@@ -24,6 +24,15 @@ export default function ChatList() {
     const pvtChatCreate = async () => {
         if (!selectedUser) return;
 
+        const chatExists = pvtChats?.some(c =>
+            c?.participants?.some(p => p._id === selectedUser?._id)
+        );
+
+        if (chatExists) {
+            alert("Chat already exists");
+            return;
+        }
+
         const chat = await createChat({
             roomtype: "private",
             senderId: user._id,
