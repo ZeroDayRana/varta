@@ -66,23 +66,24 @@ export default function ChatList() {
     );
 
     return (
-        <div className="min-h-screen bg-linear-to-br from-indigo-100 via-purple-50 to-pink-100 flex justify-center px-4 py-10">
+        <div className="min-h-dvh bg-linear-to-br from-indigo-100 via-purple-50 to-pink-100 flex justify-center px-3 sm:px-5 py-4 sm:py-8">
 
-            <div className="w-full max-w-6xl flex gap-6">
+            <div className="w-full max-w-7xl flex flex-col lg:grid lg:grid-cols-[300px_1fr] gap-5">
 
                 {/* ================= LEFT SIDEBAR (USERS) ================= */}
-                <div className="w-80 bg-white/60 rounded-2xl p-4 h-[80vh] overflow-y-auto shadow-lg">
+                <div className="flex-1 min-w-0 bg-white/60 rounded-2xl p-4 sm:p-6 lg:h-[80dvh] shadow-lg">
 
                     <h2 className="text-indigo-700 font-bold text-lg mb-3">
                         Users
                     </h2>
 
-                    <div className="space-y-3">
+                    {/* Scrollable Users */}
+                    <div className="flex-1 overflow-y-auto space-y-3 pr-1">
                         {otherUsers.map((u) => (
                             <div
                                 key={u._id}
                                 onClick={() => setSelectedUser(selectedUser?._id === u._id ? null : u)}
-                                className={` p-3 rounded-xl cursor-pointer flex items-center gap-3 border transition-colors duration-300
+                                className={`w-full p-3 mb-2 rounded-xl cursor-pointer flex items-center gap-3 border transition-colors duration-300
                                 ${selectedUser?._id === u._id
                                         ? "bg-green-100"
                                         : "bg-indigo-100 hover:bg-gray-300"
@@ -103,7 +104,7 @@ export default function ChatList() {
                     <button
                         disabled={!selectedUser}
                         onClick={pvtChatCreate}
-                        className="flex justify-center items-center gap-2 w-full mt-4 px-4 py-2 bg-indigo-600 text-white rounded-xl disabled:opacity-50 transition-all duration-150 ease-in-out active:scale-95"
+                        className="flex justify-center items-center gap-2 w-full mt-3 py-3 text-sm sm:text-base bg-indigo-600 text-white rounded-xl disabled:opacity-50 transition-all duration-150 ease-in-out active:scale-95"
                     >
                         <span className="text-2xl">+</span> Create Private Chat
                     </button>
@@ -111,7 +112,7 @@ export default function ChatList() {
                 </div>
 
                 {/* ================= RIGHT SIDE (CHATS) ================= */}
-                <div className="flex-1 bg-white/60 rounded-2xl p-6 h-[80vh] overflow-y-auto shadow-lg">
+                <div className="flex-1 bg-white/60 rounded-2xl p-4 sm:p-6 h-auto lg:h-[80dvh] shadow-lg">
 
                     {/* SEARCH */}
                     <div className="relative mb-5">
@@ -125,7 +126,7 @@ export default function ChatList() {
                             placeholder="Search chats..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-11 pr-4 py-3 rounded-2xl text-gray-800 bg-white/70 backdrop-blur-lg border border-white/40 shadow-md outline-none focus:ring-2 focus:ring-indigo-400"
+                            className="w-full pl-11 pr-4 py-3 text-sm sm:text-base rounded-2xl text-gray-800 bg-white/70 backdrop-blur-lg border border-white/40 shadow-md outline-none focus:ring-2 focus:ring-indigo-400"
                         />
                     </div>
 
@@ -139,8 +140,8 @@ export default function ChatList() {
                     {/* ================= GROUPS ================= */}
                     <div className="mb-6">
 
-                        <div className="flex justify-between mb-3">
-                            <h2 className="text-xl font-bold text-indigo-700">
+                        <div className="flex items-center justify-between mb-3">
+                            <h2 className="text-lg sm:text-xl font-bold text-indigo-700">
                                 Groups
                             </h2>
                             <span>{groupChats.length}</span>
@@ -181,35 +182,42 @@ export default function ChatList() {
                                     <div
                                         key={chat._id}
                                         onClick={() => openChat(chat)}
-                                        className="cursor-pointer bg-green-200 p-4 rounded-xl mb-3"
+                                        className="cursor-pointer bg-green-200 p-3 sm:p-4 rounded-xl mb-3"
                                     >
                                         <div className="flex items-center gap-3">
 
-                                            {/* Avatar */}
-                                            <div className="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">
-                                                {otherUser?.name?.[0]?.toUpperCase() || selectedUser?.name?.[0]?.toUpperCase()}
+                                            <div className="flex items-center gap-3 flex-1 min-w-0">
+
+                                                {/* Avatar */}
+                                                <div className="w-10 h-10 shrink-0 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">
+                                                    {otherUser?.name?.[0]?.toUpperCase() || selectedUser?.name?.[0]?.toUpperCase()}
+                                                </div>
+
+                                                {/* Name + Message */}
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="font-semibold text-gray-800 truncate">
+                                                        {otherUser?.name || selectedUser?.name}
+
+                                                        {chat.unread > 0 && (
+                                                            <span className="ml-2 inline-flex items-center justify-center px-2 py-1 text-xs font-bold text-white bg-red-500 rounded-full">
+                                                                {chat.unread}
+                                                            </span>
+                                                        )}
+                                                    </div>
+
+                                                    <div className="text-sm text-gray-500 truncate">
+                                                        {chat.lastMessage || "No messages yet"}
+                                                    </div>
+                                                </div>
+
                                             </div>
 
-                                            <div>
-                                                <div className="font-semibold text-gray-800">
-                                                    {otherUser?.name || selectedUser?.name} {chat.unread > 0 && (
-                                                        <span className="ml-2 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
-                                                            {chat.unread}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <div className="text-sm text-gray-500">
-                                                    {chat.lastMessage}
-                                                </div>
-                                            </div>
-
-                                            {/* Delete chat button (optional) */}
                                             <button
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     deleteChat(chat._id);
                                                 }}
-                                                className="text-red-500 hover:text-red-600 cursor-pointer transition-colors duration-200 ease-in-out"
+                                                className="ml-auto shrink-0 text-red-500 hover:text-red-600"
                                             >
                                                 <Trash size={18} />
                                             </button>

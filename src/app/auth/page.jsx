@@ -106,16 +106,16 @@ const AuthPage = () => {
     );
 
     return (
-        <div className="min-h-screen bg-linear-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center px-4 py-12">
-            <div className="w-full max-w-md">
+        <div className="min-h-screen bg-linear-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center px-3 sm:px-4 md:px-6 py-6 sm:py-12">
+            <div className="w-full max-w-md sm:max-w-lg md:max-w-md">
                 {/* Card */}
-                <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+                <div className="bg-white/80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 hover:shadow-xl">
                     {/* Header with gradient */}
                     <div className="bg-linear-to-br from-indigo-600 to-purple-600 px-6 py-8 text-center">
-                        <h1 className="text-3xl font-bold text-white tracking-tight">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                             {mode === 'login' ? 'Welcome Back' : 'Create Account'}
                         </h1>
-                        <p className="text-indigo-100 mt-2 text-sm">
+                        <p className="text-indigo-100 mt-2 text-xs sm:text-sm">
                             {mode === 'login'
                                 ? 'Sign in to access your account'
                                 : 'Join us and start your journey'}
@@ -123,7 +123,7 @@ const AuthPage = () => {
                     </div>
 
                     {/* Form Body */}
-                    <div className="p-6 sm:p-8">
+                    <div className="px-5 sm:px-6 py-6 sm:py-8">
                         {/* Message Alert */}
                         {userMessage && (
                             <div
@@ -140,7 +140,7 @@ const AuthPage = () => {
                         <form onSubmit={handleSubmit} className="space-y-5">
                             {mode === 'signup' && (
                                 <div>
-                                    <label htmlFor="fullName" className="block text-sm font-semibold text-gray-700 mb-1">
+                                    <label htmlFor="fullName" className="block text-sm sm:text-base font-semibold text-gray-700 mb-1">
                                         Full Name
                                     </label>
                                     <input
@@ -193,7 +193,7 @@ const AuthPage = () => {
                                     <button
                                         type="button"
                                         onClick={() => mode === 'signup' ? setShowPassword(!showPassword) : setShowLoginPassword(!showLoginPassword)}
-                                        className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+                                        className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700"
                                     >
                                         <EyeIcon isVisible={mode === 'signup' ? showPassword : showLoginPassword} />
                                     </button>
@@ -231,7 +231,7 @@ const AuthPage = () => {
 
                             {/* Remember Me - Only in Sign In */}
                             {mode === 'login' && (
-                                <div className="flex items-center justify-between">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <label className="flex items-center space-x-2 cursor-pointer">
                                         <input
                                             type="checkbox"
@@ -254,14 +254,14 @@ const AuthPage = () => {
                             {/* Terms Checkbox - Only in Sign Up */}
                             {mode === 'signup' && (
                                 <div>
-                                    <label className="flex items-center space-x-2 cursor-pointer">
+                                    <label className="flex items-center gap-2 cursor-pointer">
                                         <input
                                             type="checkbox"
                                             checked={agreeTerms}
                                             onChange={(e) => setAgreeTerms(e.target.checked)}
                                             className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
                                         />
-                                        <span className="text-sm text-gray-600">
+                                        <span className="text-sm leading-6 text-gray-600">
                                             I agree to the{' '}
                                             <button
                                                 type="button"
@@ -279,7 +279,7 @@ const AuthPage = () => {
                             {/* Submit Button */}
                             <button
                                 type="submit"
-                                className="w-full bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-2.5 rounded-xl transition-all duration-200 transform hover:scale-[1.02] shadow-md hover:shadow-lg"
+                                className="w-full bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 text-sm sm:text-base rounded-xl transition-all duration-200 transform hover:scale-[1.02] shadow-md hover:shadow-lg"
                                 disabled={isAuthenticating}
                             >
                                 {isAuthenticating
@@ -321,10 +321,10 @@ const AuthPage = () => {
                                     <div className="w-full border-t border-gray-300"></div>
                                 </div>
                                 <div className="relative flex justify-center text-sm">
-                                    <span className="px-2 bg-white text-gray-500">Or continue with</span>
+                                    <span className="px-2 bg-white text-xs sm:text-sm text-gray-500">Or continue with</span>
                                 </div>
                             </div>
-                            <div className="flex gap-3">
+                            <div className="flex flex-col sm:flex-row gap-3">
                                 <button
                                     type="button"
                                     onClick={() => alert('Google sign-in demo')}
@@ -364,7 +364,7 @@ const AuthPage = () => {
                         </form>
                     </div>
                 </div>
-                <p className="text-center text-xs text-gray-500 mt-6">
+                <p className="text-center text-[11px] sm:text-xs text-gray-500 mt-6 px-4">
                     Demo credentials: any email + password (min 6 chars)
                 </p>
             </div>
